@@ -1,0 +1,555 @@
+<html lang="en" vid="0"><head vid="1">
+<meta charset="UTF-8" vid="2">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+<title vid="4">Obake Delivery 👻</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&amp;family=Kiwi+Maru:wght@400;500&amp;family=M+PLUS+Rounded+1c:wght@400;700;900&amp;display=swap" rel="stylesheet" vid="7">
+<style vid="8">
+    :root {
+        --bg-pink: #fce4e8;
+        --border-pink: #f78193;
+        --text-brown: #5e3a24;
+        --yellow-mochi: #fde078;
+        --red-strawberry: #e32b36;
+        --white-cream: #ffffff;
+        --shadow-color: rgba(220, 160, 170, 0.4);
+        
+        --font-display: 'Dela Gothic One', cursive;
+        --font-hand: 'Kiwi Maru', serif;
+        --font-body: 'M PLUS Rounded 1c', sans-serif;
+    }
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        background-color: var(--bg-pink);
+        color: var(--text-brown);
+        font-family: var(--font-body);
+        overflow-x: hidden;
+        min-height: 100vh;
+        
+        background-image: radial-gradient(var(--border-pink) 1px, transparent 1px);
+        background-size: 40px 40px;
+        background-position: 0 0;
+        background-color: var(--bg-pink);
+    }
+
+    
+    nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 24px 48px;
+        position: relative;
+        z-index: 10;
+    }
+
+    .logo {
+        font-family: var(--font-display);
+        color: var(--white-cream);
+        font-size: 1.5rem;
+        letter-spacing: 2px;
+        -webkit-text-stroke: 4px var(--border-pink);
+        paint-order: stroke fill;
+        text-shadow: 2px 3px 0px rgba(0,0,0,0.1);
+        transform: rotate(-2deg);
+        cursor: pointer;
+        transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .logo:hover {
+        transform: rotate(2deg) scale(1.1);
+    }
+
+    .nav-links {
+        display: flex;
+        gap: 20px;
+    }
+
+    .nav-pill {
+        background: var(--white-cream);
+        color: var(--text-brown);
+        font-weight: 700;
+        text-decoration: none;
+        padding: 10px 24px;
+        border-radius: 50px;
+        box-shadow: 0 6px 0 var(--shadow-color);
+        transition: all 0.2s;
+        border: 2px solid transparent;
+    }
+
+    .nav-pill:hover {
+        transform: translateY(2px);
+        box-shadow: 0 4px 0 var(--shadow-color);
+        border-color: var(--border-pink);
+    }
+
+    .nav-pill:active {
+        transform: translateY(6px);
+        box-shadow: 0 0 0 var(--shadow-color);
+    }
+
+    
+    header {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding-top: 2rem;
+        position: relative;
+    }
+
+    
+    .title-container {
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        margin-bottom: 2rem;
+        position: relative;
+        z-index: 2;
+    }
+
+    .title-char {
+        font-family: var(--font-display);
+        color: var(--white-cream);
+        font-size: 8rem;
+        line-height: 1;
+        
+        -webkit-text-stroke: 16px var(--border-pink);
+        paint-order: stroke fill;
+        position: relative;
+        
+        filter: drop-shadow(4px 8px 0px rgba(180, 100, 110, 0.3));
+    }
+
+    .title-char::before {
+        content: attr(data-char);
+        position: absolute;
+        left: 0;
+        top: 0;
+        -webkit-text-stroke: 0;
+        color: var(--white-cream);
+        z-index: 2;
+    }
+
+    
+    .title-char:nth-child(1) { transform: translateY(10px) rotate(-5deg); z-index: 5;}
+    .title-char:nth-child(2) { transform: translateY(-5px) rotate(2deg); z-index: 4; margin-left: -15px;}
+    .title-char:nth-child(3) { transform: translateY(15px) rotate(-3deg); z-index: 3; margin-left: -10px;}
+    .title-char:nth-child(4) { transform: translateY(-10px) rotate(4deg); z-index: 2; margin-left: -20px;}
+    .title-char:nth-child(5) { transform: translateY(5px) rotate(-2deg); z-index: 1; margin-left: -15px;}
+    
+    .title-suffix {
+        font-family: var(--font-hand);
+        font-weight: 500;
+        color: var(--white-cream);
+        font-size: 4rem;
+        -webkit-text-stroke: 8px var(--border-pink);
+        paint-order: stroke fill;
+        margin-left: -10px;
+        transform: translateY(20px) rotate(-10deg);
+        filter: drop-shadow(3px 5px 0px rgba(180, 100, 110, 0.3));
+    }
+    .title-suffix::before {
+        content: attr(data-char);
+        position: absolute;
+        left: 0;
+        top: 0;
+        -webkit-text-stroke: 0;
+        color: var(--white-cream);
+        z-index: 2;
+    }
+
+    .subtitle {
+        font-family: var(--font-hand);
+        color: var(--text-brown);
+        font-size: 1.4rem;
+        margin-bottom: 5rem;
+        letter-spacing: 2px;
+    }
+
+    
+    .stage {
+        display: flex;
+        justify-content: center;
+        gap: 60px;
+        position: relative;
+        width: 100%;
+        max-width: 1000px;
+        margin: 0 auto;
+        padding-bottom: 80px;
+    }
+
+    
+    .ghost-wrapper {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .ghost {
+        width: 160px;
+        height: 150px;
+        position: relative;
+        animation: float 4s ease-in-out infinite;
+        cursor: pointer;
+    }
+
+    .ghost-wrapper:nth-child(2) .ghost { animation-delay: -1.5s; }
+    .ghost-wrapper:nth-child(3) .ghost { animation-delay: -3s; }
+
+    
+    .body-blob {
+        position: absolute;
+        bottom: 20px;
+        width: 100%;
+        height: 120px;
+        background: var(--white-cream);
+        border-radius: 50% 50% 40% 40% / 60% 60% 30% 30%;
+        box-shadow: 
+            inset -10px -10px 20px rgba(0,0,0,0.05),
+            inset 10px 10px 20px rgba(255,255,255,1),
+            0 15px 15px -10px var(--shadow-color);
+        transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .ghost:hover .body-blob {
+        transform: scaleX(1.1) scaleY(0.9) translateY(10px);
+    }
+
+    
+    .limb {
+        position: absolute;
+        background: var(--yellow-mochi);
+        border-radius: 20px;
+        z-index: 3;
+        box-shadow: inset -2px -2px 5px rgba(200,150,0,0.2);
+    }
+
+    .leg-left { width: 16px; height: 35px; bottom: 0px; left: 60px; transform: rotate(15deg); }
+    .leg-right { width: 16px; height: 35px; bottom: 0px; right: 60px; transform: rotate(-15deg); }
+    
+    .arm-left { width: 45px; height: 14px; top: 80px; left: -10px; transform: rotate(30deg); border-radius: 10px; }
+    .arm-right { width: 45px; height: 14px; top: 80px; right: -10px; transform: rotate(-30deg); border-radius: 10px; }
+
+    
+    .face {
+        position: absolute;
+        top: 45px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 60px;
+        height: 20px;
+        z-index: 4;
+    }
+
+    .eye {
+        position: absolute;
+        width: 6px;
+        height: 6px;
+        background: var(--text-brown);
+        border-radius: 50%;
+        top: 0;
+    }
+    .eye.left { left: 10px; }
+    .eye.right { right: 10px; }
+
+    .blush {
+        position: absolute;
+        width: 14px;
+        height: 8px;
+        background: #ffb6c1;
+        border-radius: 50%;
+        top: 8px;
+        opacity: 0.7;
+    }
+    .blush.left { left: 0px; }
+    .blush.right { right: 0px; }
+
+    
+    .strawberry {
+        position: absolute;
+        top: 65px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 40px;
+        height: 45px;
+        background: var(--red-strawberry);
+        border-radius: 50% 50% 50% 50% / 30% 30% 70% 70%;
+        z-index: 3;
+        box-shadow: inset -4px -4px 10px rgba(0,0,0,0.2);
+    }
+    .strawberry::after {
+        content: '';
+        position: absolute;
+        top: -6px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 20px;
+        height: 10px;
+        background: #7ac943;
+        border-radius: 5px;
+        clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+    }
+
+    
+    .head-deco {
+        position: absolute;
+        top: 5px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 40px;
+        height: 25px;
+        background: var(--white-cream);
+        border-radius: 50px;
+        z-index: 2;
+        box-shadow: 0 4px 5px rgba(0,0,0,0.05);
+    }
+    .head-deco::before {
+        content: '';
+        position: absolute;
+        top: -10px;
+        left: 10px;
+        width: 20px;
+        height: 20px;
+        background: var(--white-cream);
+        border-radius: 50%;
+    }
+
+    
+    .annotation {
+        font-family: var(--font-hand);
+        color: var(--text-brown);
+        position: absolute;
+        font-size: 1.1rem;
+        white-space: nowrap;
+        pointer-events: none;
+    }
+
+    .anno-1 { top: -20px; left: -40px; transform: rotate(-15deg); }
+    .anno-2 { top: -40px; right: -50px; transform: rotate(10deg); color: var(--border-pink); font-weight: bold;}
+    .anno-3 { top: 20px; left: -60px; transform: rotate(-5deg); }
+
+    
+    .content {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 40px 20px;
+        text-align: center;
+    }
+
+    .info-card {
+        background: var(--white-cream);
+        border-radius: 30px;
+        padding: 40px;
+        box-shadow: 0 20px 40px rgba(230, 180, 190, 0.3);
+        position: relative;
+        
+        border: 4px dashed #f5c4cb;
+        margin-bottom: 60px;
+    }
+
+    .info-card h2 {
+        font-family: var(--font-display);
+        color: var(--border-pink);
+        font-size: 2rem;
+        margin-bottom: 20px;
+        letter-spacing: 1px;
+    }
+
+    .info-card p {
+        font-size: 1.2rem;
+        line-height: 1.8;
+        color: var(--text-brown);
+        margin-bottom: 30px;
+    }
+
+    
+    .cta-btn {
+        display: inline-block;
+        background: var(--red-strawberry);
+        color: var(--white-cream);
+        font-family: var(--font-display);
+        font-size: 1.8rem;
+        padding: 20px 60px;
+        border-radius: 50px;
+        text-decoration: none;
+        box-shadow: 
+            0 10px 0 #b31e28,
+            0 20px 20px rgba(227, 43, 54, 0.4);
+        transition: all 0.1s;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .cta-btn::after {
+        content: '';
+        position: absolute;
+        top: 5px;
+        left: 5%;
+        width: 90%;
+        height: 30%;
+        background: linear-gradient(rgba(255,255,255,0.4), rgba(255,255,255,0));
+        border-radius: 50px;
+    }
+
+    .cta-btn:hover {
+        transform: translateY(4px);
+        box-shadow: 
+            0 6px 0 #b31e28,
+            0 15px 15px rgba(227, 43, 54, 0.4);
+    }
+
+    .cta-btn:active {
+        transform: translateY(10px);
+        box-shadow: 
+            0 0 0 #b31e28,
+            0 5px 5px rgba(227, 43, 54, 0.4);
+    }
+
+    
+    @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-15px); }
+    }
+
+    @keyframes blink {
+        0%, 96%, 98% { transform: scaleY(1); }
+        97%, 99% { transform: scaleY(0.1); }
+    }
+
+    .ghost .eye {
+        animation: blink 4s infinite;
+    }
+
+    
+    .sparkles {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 1;
+    }
+</style>
+</head>
+<body vid="9">
+
+    <nav vid="10">
+        <div class="logo" vid="11">OBAKE</div>
+        <div class="nav-links" vid="12">
+            <a href="#" class="nav-pill" vid="13">Menu</a>
+            <a href="#" class="nav-pill" vid="14">Adopt</a>
+            <a href="#" class="nav-pill" vid="15">Help</a>
+        </div>
+    </nav>
+
+    <header vid="16">
+        <svg class="sparkles" xmlns="http://www.w3.org/2000/svg" vid="17">
+            
+            <path d="M150,100 Q155,115 170,120 Q155,125 150,140 Q145,125 130,120 Q145,115 150,100 Z" fill="#fde078" opacity="0.8" vid="18"></path>
+            <path d="M850,200 Q853,208 860,210 Q853,212 850,220 Q847,212 840,210 Q847,208 850,200 Z" fill="#ffffff" opacity="0.9" vid="19"></path>
+            <path d="M250,400 Q254,410 265,412 Q254,414 250,425 Q246,414 235,412 Q246,410 250,400 Z" fill="#f78193" opacity="0.5" vid="20"></path>
+            <circle cx="700" cy="150" r="4" fill="#fde078" vid="21"></circle>
+            <circle cx="200" cy="250" r="3" fill="#ffffff" vid="22"></circle>
+            <circle cx="800" cy="350" r="5" fill="#f78193" opacity="0.6" vid="23"></circle>
+        </svg>
+
+        <div class="title-container" vid="24">
+            <span class="title-char" data-char="O" vid="25">O</span>
+            <span class="title-char" data-char="B" vid="26">B</span>
+            <span class="title-char" data-char="A" vid="27">A</span>
+            <span class="title-char" data-char="K" vid="28">K</span>
+            <span class="title-char" data-char="E" vid="29">E</span>
+            <span class="title-suffix" data-char="ちゃん" vid="30">ちゃん</span>
+        </div>
+        
+        <div class="subtitle" vid="31">〜 Is your home too peaceful? 〜</div>
+
+        <div class="stage" vid="32">
+            
+            <div class="ghost-wrapper" vid="33">
+                <div class="annotation anno-1" vid="34">さみしがりや</div> 
+                <div class="ghost" vid="35">
+                    <div class="body-blob" vid="36">
+                        <div class="head-deco" vid="37"></div>
+                        <div class="face" vid="38">
+                            <div class="eye left" vid="39"></div>
+                            <div class="eye right" vid="40"></div>
+                            <div class="blush left" vid="41"></div>
+                            <div class="blush right" vid="42"></div>
+                        </div>
+                        <div class="strawberry" vid="43"></div>
+                        <div class="limb arm-left" vid="44"></div>
+                        <div class="limb arm-right" vid="45"></div>
+                        <div class="limb leg-left" vid="46"></div>
+                        <div class="limb leg-right" vid="47"></div>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="ghost-wrapper" vid="48">
+                <div class="annotation anno-2" vid="49">頭にもっ♡</div> 
+                <div class="ghost" vid="50">
+                    <div class="body-blob" style="border-radius: 50% 50% 45% 45% / 65% 65% 35% 35%;" vid="51">
+                        
+                        <div class="strawberry" style="top: -25px; width: 30px; height: 35px; z-index: 5;" vid="52"></div>
+                        <div class="head-deco" style="top: -5px; width: 50px;" vid="53"></div>
+                        
+                        <div class="face" vid="54">
+                            <div class="eye left" vid="55"></div>
+                            <div class="eye right" vid="56"></div>
+                            <div class="blush left" vid="57"></div>
+                            <div class="blush right" vid="58"></div>
+                        </div>
+                        <div class="strawberry" vid="59"></div>
+                        <div class="limb arm-left" style="transform: rotate(40deg); top: 75px;" vid="60"></div>
+                        <div class="limb arm-right" style="transform: rotate(-40deg); top: 75px;" vid="61"></div>
+                        <div class="limb leg-left" vid="62"></div>
+                        <div class="limb leg-right" vid="63"></div>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="ghost-wrapper" vid="64">
+                <div class="annotation anno-3" vid="65">ぷにぷに</div> 
+                <div class="ghost" vid="66">
+                    <div class="body-blob" style="border-radius: 50% 50% 35% 35% / 55% 55% 25% 25%;" vid="67">
+                        <div class="head-deco" style="left: 60%;" vid="68"></div>
+                        <div class="face" vid="69">
+                            <div class="eye left" vid="70"></div>
+                            <div class="eye right" vid="71"></div>
+                            <div class="blush left" vid="72"></div>
+                            <div class="blush right" vid="73"></div>
+                        </div>
+                        <div class="strawberry" vid="74"></div>
+                        <div class="limb arm-left" style="transform: rotate(20deg); top: 85px;" vid="75"></div>
+                        <div class="limb arm-right" style="transform: rotate(-20deg); top: 85px;" vid="76"></div>
+                        <div class="limb leg-left" style="left: 55px;" vid="77"></div>
+                        <div class="limb leg-right" style="right: 55px;" vid="78"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="content" vid="79">
+        <div class="info-card" vid="80">
+            <h2 vid="81">Premium Spirits, Hand-Raised.</h2>
+            <p vid="82">Are your floorboards distinctly lacking in mysterious creaks? Do your keys always stay exactly where you left them? That's no way to live. Adopt one of our premium, mochi-soft spirits today. They are 100% certified harmless, lightly strawberry-scented, and eager to sit awkwardly in the corner of your bedroom.</p>
+            
+            <a href="#" class="cta-btn" vid="83">Order a Haunting</a>
+        </div>
+    </section>
+
+
+</body></html>
